@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DreamHome - Find Your Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="logo">DreamHome</a>
+      
+      <nav class="nav-links" id="nav-links">
+        <a href="#properties" class="nav-item">Properties</a>
+        <a href="#agents" class="nav-item">Agents</a>
+        <a href="#why-us" class="nav-item">Why Us</a>
+        <a href="#blog" class="nav-item">Blog</a>
+        <a href="#contact" class="nav-item">Contact</a>
+      </nav>
+
+      
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  
+  <section class="hero" id="home">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>Find Your Home</h1>
+      <p>Discover the best properties for sale and rent</p>
+    </div>
+  </section>
+
+  
+  <div class="container search-wrapper">
+    <form class="search-bar" id="search-form">
+      <input type="text" id="filter-location" placeholder="Location (e.g. Beverly Hills, Miami)" class="search-input">
+      <select id="filter-price" class="search-select">
+        <option value="all">Price (Any)</option>
+        <option value="low">Under $500k</option>
+        <option value="mid">$500k - $1M</option>
+        <option value="high">$1M+</option>
+      </select>
+      <select id="filter-beds" class="search-select">
+        <option value="all">Bedrooms (Any)</option>
+        <option value="2">2+ Beds</option>
+        <option value="3">3+ Beds</option>
+        <option value="4">4+ Beds</option>
+      </select>
+      <select id="filter-type" class="search-select">
+        <option value="all">Type (Any)</option>
+        <option value="house">House</option>
+        <option value="apartment">Apartment</option>
+        <option value="villa">Villa</option>
+      </select>
+      <button type="submit" class="search-btn">Search</button>
+    </form>
+  </div>
+
+  
+  <section id="properties" class="section properties-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Latest Properties</h2>
+        <button id="reset-filters" class="reset-btn hidden">Reset Filters</button>
+      </div>
+      
+      <div class="grid-3" id="property-grid">
+        
+        <div class="property-card" data-location="beverly hills" data-price="high" data-beds="4" data-type="villa" data-title="Modern Glass Villa" data-cost="$1,450,000">
+          <div class="property-img-wrap">
+            <img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=800&q=80" alt="Modern Cabin Home">
+            <span class="badge">For Sale</span>
+            <button class="fav-btn" aria-label="Save property">♡</button>
+          </div>
+          <div class="property-info">
+            <div class="property-price">$1,450,000</div>
+            <h3>Modern Glass Villa</h3>
+            <p class="property-loc">Beverly Hills, CA • 4 Beds • 3 Baths</p>
+            <button class="view-btn" onclick="openModal('Modern Glass Villa', '$1,450,000', 'Beverly Hills, CA • 4 Beds • 3 Baths • 3,400 sqft', 'https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=800&q=80')">View Details</button>
+          </div>
+        </div>
+
+       
+        <div class="property-card" data-location="new york" data-price="mid" data-beds="2" data-type="apartment" data-title="Skyline Luxury Loft" data-cost="$780,000">
+          <div class="property-img-wrap">
+            <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80" alt="Modern White Kitchen">
+            <span class="badge">New</span>
+            <button class="fav-btn" aria-label="Save property">♡</button>
+          </div>
+          <div class="property-info">
+            <div class="property-price">$780,000</div>
+            <h3>Skyline Luxury Loft</h3>
+            <p class="property-loc">New York, NY • 2 Beds • 2 Baths</p>
+            <button class="view-btn" onclick="openModal('Skyline Luxury Loft', '$780,000', 'New York, NY • 2 Beds • 2 Baths • 1,650 sqft', 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80')">View Details</button>
+          </div>
+        </div>
+
+        
+        <div class="property-card" data-location="miami" data-price="low" data-beds="3" data-type="house" data-title="Cozy Coastal Residence" data-cost="$440,000">
+          <div class="property-img-wrap">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="Cozy Living Space">
+            <span class="badge">Hot Deal</span>
+            <button class="fav-btn" aria-label="Save property">♡</button>
+          </div>
+          <div class="property-info">
+            <div class="property-price">$440,000</div>
+            <h3>Cozy Coastal Residence</h3>
+            <p class="property-loc">Miami, FL • 3 Beds • 2 Baths</p>
+            <button class="view-btn" onclick="openModal('Cozy Coastal Residence', '$440,000', 'Miami, FL • 3 Beds • 2 Baths • 2,100 sqft', 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80')">View Details</button>
+          </div>
+        </div>
+      </div>
+      <p id="no-results" class="no-results hidden">No properties match your exact search criteria. Try resetting filters.</p>
+    </div>
+  </section>
+
+  
+  <section id="agents" class="section">
+    <div class="container">
+      <h2 class="section-title">Featured Agents</h2>
+      <div class="grid-3">
+        <div class="card agent-card">
+          <div class="avatar-ring">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80" alt="John Carter">
+          </div>
+          <h3>John Carter</h3>
+          <span class="agent-role">Senior Agent</span>
+          <p>10+ years of experience in luxury properties.</p>
+          <a href="#contact" class="agent-contact-btn" onclick="prefillAgent('John Carter')">Message Agent</a>
+        </div>
+
+        <div class="card agent-card">
+          <div class="avatar-ring">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80" alt="Emily Stone">
+          </div>
+          <h3>Emily Stone</h3>
+          <span class="agent-role">Property Specialist</span>
+          <p>Expert in family homes and apartments.</p>
+          <a href="#contact" class="agent-contact-btn" onclick="prefillAgent('Emily Stone')">Message Agent</a>
+        </div>
+
+        <div class="card agent-card">
+          <div class="avatar-ring">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" alt="Michael Lee">
+          </div>
+          <h3>Michael Lee</h3>
+          <span class="agent-role">Commercial Expert</span>
+          <p>Specialist in commercial and investment properties.</p>
+          <a href="#contact" class="agent-contact-btn" onclick="prefillAgent('Michael Lee')">Message Agent</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="why-us" class="section why-us-section">
+    <div class="container">
+      <h2 class="section-title">Why Choose Us</h2>
+      <div class="grid-4">
+        <div class="card feature-card">
+          <div class="feature-icon">🏆</div>
+          <h3>Trusted Experts</h3>
+          <p>Our agents are certified and highly experienced.</p>
+        </div>
+
+        <div class="card feature-card">
+          <div class="feature-icon">💬</div>
+          <h3>24/7 Support</h3>
+          <p>We are always available to assist you.</p>
+        </div>
+
+        <div class="card feature-card">
+          <div class="feature-icon">🔍</div>
+          <h3>Wide Selection</h3>
+          <p>Find properties that match your needs and budget.</p>
+        </div>
+
+        <div class="card feature-card">
+          <div class="feature-icon">💰</div>
+          <h3>Best Deals</h3>
+          <p>Get the best prices and exclusive offers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="stats-banner" id="stats-section">
+    <div class="container stats-grid">
+      <div class="stat-item">
+        <span class="stat-number" data-target="1200" data-suffix="+">0</span>
+        <span class="stat-label">Properties Sold</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-target="350" data-suffix="">0</span>
+        <span class="stat-label">Happy Clients</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-target="15" data-suffix="">0</span>
+        <span class="stat-label">Years Experience</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-target="30" data-suffix="">0</span>
+        <span class="stat-label">Expert Agents</span>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="blog" class="section blog-section">
+    <div class="container">
+      <h2 class="section-title">Latest Blog Posts</h2>
+      <div class="grid-3">
+        <article class="card blog-card">
+          <span class="blog-date">Nov 24, 2026</span>
+          <h3>Top 5 Tips for First-Time Home Buyers</h3>
+          <p>Learn how to secure the best mortgage rates and inspect properties like a pro.</p>
+          <a href="#blog" class="read-more">Read Article →</a>
+        </article>
+        <article class="card blog-card">
+          <span class="blog-date">Nov 18, 2026</span>
+          <h3>2026 Real Estate Market Trends</h3>
+          <p>Discover which suburban neighborhoods are seeing the highest appreciation this year.</p>
+          <a href="#blog" class="read-more">Read Article →</a>
+        </article>
+        <article class="card blog-card">
+          <span class="blog-date">Nov 10, 2026</span>
+          <h3>Staging Your Home for a Fast Sale</h3>
+          <p>Simple interior design updates that can boost your property value by up to 12%.</p>
+          <a href="#blog" class="read-more">Read Article →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="contact" class="section contact-section">
+    <div class="container">
+      <h2 class="section-title">Get In Touch</h2>
+      <form class="contact-form card" id="contact-form">
+        <div class="form-row">
+          <input type="text" id="contact-name" placeholder="Your Full Name" required>
+          <input type="email" id="contact-email" placeholder="Your Email Address" required>
+        </div>
+        <textarea id="contact-message" rows="4" placeholder="How can we help you find your dream home?" required></textarea>
+        <button type="submit" class="search-btn">Send Inquiry</button>
+        <p id="form-feedback" class="form-feedback hidden"></p>
+      </form>
+    </div>
+  </section>
+
+ 
+  <div class="modal-backdrop hidden" id="property-modal">
+    <div class="modal-box">
+      <button class="modal-close" id="modal-close">&times;</button>
+      <img id="modal-img" src="" alt="Property Preview">
+      <div class="modal-body">
+        <span id="modal-price" class="property-price"></span>
+        <h3 id="modal-title"></h3>
+        <p id="modal-details"></p>
+        <a href="#contact" class="search-btn modal-cta" id="modal-inquire">Schedule a Tour</a>
+      </div>
+    </div>
+  </div>
+
+  
+  <button id="back-to-top" class="back-to-top" aria-label="Back to Top">↑</button>
+
+  <script>
+    
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    const navItems = document.querySelectorAll('.nav-item');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+      menuToggle.classList.toggle('active');
+    });
+
+    navItems.forEach(item => {
+      item.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.classList.remove('active');
+      });
+    });
+
+    
+    const sections = document.querySelectorAll('section[id]');
+    const navbar = document.getElementById('navbar');
+    const backToTop = document.getElementById('back-to-top');
+
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+
+      
+      navbar.classList.toggle('scrolled', scrollY > 20);
+      backToTop.classList.toggle('visible', scrollY > 400);
+
+      
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 100;
+        const height = sec.offsetHeight;
+        const id = sec.getAttribute('id');
+        const link = document.querySelector(`.nav-links a[href="#${id}"]`);
+        if (link) {
+          if (scrollY >= top && scrollY < top + height) {
+            navItems.forEach(n => n.classList.remove('active'));
+            link.classList.add('active');
+          }
+        }
+      });
+    });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    
+    const searchForm = document.getElementById('search-form');
+    const propertyCards = document.querySelectorAll('.property-card');
+    const resetBtn = document.getElementById('reset-filters');
+    const noResults = document.getElementById('no-results');
+
+    searchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const locVal = document.getElementById('filter-location').value.trim().toLowerCase();
+      const priceVal = document.getElementById('filter-price').value;
+      const bedsVal = document.getElementById('filter-beds').value;
+      const typeVal = document.getElementById('filter-type').value;
+
+      let visibleCount = 0;
+
+      propertyCards.forEach(card => {
+        const cardLoc = card.dataset.location;
+        const cardPrice = card.dataset.price;
+        const cardBeds = parseInt(card.dataset.beds, 10);
+        const cardType = card.dataset.type;
+
+        const matchLoc = !locVal || cardLoc.includes(locVal);
+        const matchPrice = priceVal === 'all' || cardPrice === priceVal;
+        const matchBeds = bedsVal === 'all' || cardBeds >= parseInt(bedsVal, 10);
+        const matchType = typeVal === 'all' || cardType === typeVal;
+
+        if (matchLoc && matchPrice && matchBeds && matchType) {
+          card.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      noResults.classList.toggle('hidden', visibleCount > 0);
+      resetBtn.classList.remove('hidden');
+      document.getElementById('properties').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    resetBtn.addEventListener('click', () => {
+      searchForm.reset();
+      propertyCards.forEach(card => card.classList.remove('hidden'));
+      noResults.classList.add('hidden');
+      resetBtn.classList.add('hidden');
+    });
+
+    
+    document.querySelectorAll('.fav-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        btn.classList.toggle('liked');
+        btn.textContent = btn.classList.contains('liked') ? '♥' : '♡';
+      });
+    });
+
+    
+    const modal = document.getElementById('property-modal');
+    const modalClose = document.getElementById('modal-close');
+    const modalInquire = document.getElementById('modal-inquire');
+
+    function openModal(title, price, details, imgSrc) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-price').textContent = price;
+      document.getElementById('modal-details').textContent = details;
+      document.getElementById('modal-img').src = imgSrc;
+      modal.classList.remove('hidden');
+
+      modalInquire.onclick = () => {
+        modal.classList.add('hidden');
+        document.getElementById('contact-message').value = `Hi, I'm interested in scheduling a tour for "${title}" (${price}).`;
+      };
+    }
+
+    modalClose.addEventListener('click', () => modal.classList.add('hidden'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.add('hidden');
+    });
+
+  
+    function prefillAgent(agentName) {
+      document.getElementById('contact-message').value = `Hello ${agentName}, I would like to discuss available properties with you.`;
+    }
+
+    
+    let statsAnimated = false;
+    const statsSection = document.getElementById('stats-section');
+    const statNumbers = document.querySelectorAll('.stat-number');
+
+    const observer = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting && !statsAnimated) {
+        statsAnimated = true;
+        statNumbers.forEach(num => {
+          const target = +num.dataset.target;
+          const suffix = num.dataset.suffix;
+          const step = Math.ceil(target / 50);
+          let current = 0;
+
+          const timer = setInterval(() => {
+            current += step;
+            if (current >= target) {
+              num.textContent = target.toLocaleString() + suffix;
+              clearInterval(timer);
+            } else {
+              num.textContent = current.toLocaleString() + suffix;
+            }
+          }, 25);
+        });
+      }
+    }, { threshold: 0.4 });
+
+    observer.observe(statsSection);
+
+    const contactForm = document.getElementById('contact-form');
+    const formFeedback = document.getElementById('form-feedback');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('contact-name').value;
+      formFeedback.textContent = `Thank you, ${name}! Your message has been sent. An agent will reach out shortly.`;
+      formFeedback.classList.remove('hidden');
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
